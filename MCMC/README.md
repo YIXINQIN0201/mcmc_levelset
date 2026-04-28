@@ -124,7 +124,7 @@ X,Y,Z,tmi
 ### 4.1 直接运行
 
 ```bash
-cd toYiXin
+cd MCMC
 python transd_mcmc_v4_fixed_susc_dimprior.py
 ```
 
@@ -328,24 +328,6 @@ def run_inversion():
 ---
 
 ## 8. 常见问题
-
-### Q: 接受率太低（<5%）怎么办？
-
-减小 `step_center`、`step_axes`、`step_angles` 的值，或增加 `lambda_n_ell`。
-
-### Q: 结果不收敛怎么办？
-
-增加 `n_iter` 和 `n_burn`，确保烧入期足够长（phi 曲线趋于平稳后再开始采样）。
-
-### Q: 如何查看椭球体参数？
-
-在 `run_mcmc` 返回的 `samples` 列表中，每个元素为 `(ellipsoids, phi)`：
-
-```python
-for ells, phi in samples[:5]:
-    for i, ell in enumerate(ells):
-        print(f"Ellipsoid {i}: center={ell['center']}, axes={ell['axes']}, angles={ell['angles_deg']}")
-```
 
 ### Q: 如何更换数据集？
 
